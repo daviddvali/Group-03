@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MyDataStructure/MyDataStructure.csproj" />
+  <Project Path="Stack/Stack.csproj" />
+</Solution>
