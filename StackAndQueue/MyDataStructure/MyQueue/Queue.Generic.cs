@@ -1,45 +1,49 @@
-﻿namespace MyDataStructure.MyQueue
+﻿using System.Runtime.CompilerServices;
+
+namespace MyDataStructure.MyQueue
 {
     public class Queue<T>
     {
         private T[] _elements = new T[4];
         private int _count = 0;
 
-        public int Capacity
-        {
-            get => _elements.Length;
-        }
+        int _front = -1, _rear = -1;
+        public int Capacity => _elements.Length;
 
-        public int Count
-        {
-            get => _count;
-            private set
-            {
-                if (value < 0)
-                    throw new InvalidOperationException("Count cannot be negative.");
-                _count = value;
-            }
-        }
+        public int Count => _count;
         public void Enqueue(T item)
         {
-            if (Count == Capacity)
-                Array.Resize(ref _elements, Capacity * 2);
+            if (IsFull())
+                Resize();
 
-            _elements[Count] = item;
-            Count++;
+            if (IsEmpty())
+                _front = 0;
+
+            _rear = _rear + 1 == Capacity ? 0 : _rear + 1;
+
+            _elements[_rear] = item;
+            _count++;
         }
 
         public T Dequeue()
         {
-            if (Count == 0)
+            if (IsEmpty())
                 throw new InvalidOperationException("Queue is empty.");
 
-            T item = _elements[0];
+            T item = _elements[_front];
 
-            Array.Copy(_elements, 1, _elements, 0, Count - 1);
+            if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
+                _elements[_front] = default;
 
-            Count--;
-            _elements[Count] = default;
+            _count--;
+
+            if (_count == 0)
+            {
+                _front = -1;
+                _rear = -1;
+            }
+            else
+                _front = _front + 1 == Capacity ? 0 : _front + 1;
 
             return item;
         }
@@ -48,29 +52,33 @@
         {
             if (Count == 0)
                 throw new InvalidOperationException("Queue is empty.");
-            return _elements[0];
+            return _elements[_front];
         }
 
         public void Clear()
         {
-            Array.Clear(_elements, 0, Count);
-            Count = 0;
+            if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
+                Array.Clear(_elements, 0, Capacity);
+
+            _front = -1;
+            _rear = -1;
+            _count = 0;
         }
 
         public bool TryPeek(out T result)
         {
-            if (Count == 0)
+            if (IsEmpty())
             {
                 result = default;
                 return false;
             }
-            result = _elements[0];
+            result = _elements[_front];
             return true;
         }
 
         public bool TryDequeue(out T result)
         {
-            if (Count == 0)
+            if (IsEmpty())
             {
                 result = default;
                 return false;
@@ -80,5 +88,26 @@
             return true;
         }
 
+        private void Resize()
+        {
+            T[] newArray = new T[Capacity * 2];
+
+            if (_front > _rear)
+            {
+                Array.Copy(_elements, _front, newArray, 0, Capacity - _front);
+                Array.Copy(_elements, 0, newArray, Capacity - _front, _rear + 1);
+
+            }
+            else
+                Array.Copy(_elements, _front, newArray, 0, _count);
+
+            _front = 0;
+            _rear = _count - 1;
+            _elements = newArray;
+        }
+
+        private bool IsFull() => _count == Capacity;
+
+        private bool IsEmpty() => _count == 0;
     }
 }
