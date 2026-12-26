@@ -4,7 +4,8 @@ namespace G03_Collections;
 
 abstract class MyCollectionBase : ICollection
 {
-    protected object?[] _items = [];
+    protected const int DefaultCapacity = 4;
+    protected object?[] _items = new object?[DefaultCapacity];
     protected int _count;
 
     public int Count => _count;
@@ -45,6 +46,14 @@ abstract class MyCollectionBase : ICollection
 
     public bool IsSynchronized => false;
     public object SyncRoot => this;
+
+    protected void EnsureCapacity()
+    {
+        if (Count == _items.Length)
+        {
+            MyResize(ref _items, Count == 0 ? DefaultCapacity : Count * 2);
+        }
+    }
 
     protected static void MyResize(ref object?[] array, int newSize)
     {

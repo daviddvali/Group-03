@@ -2,11 +2,11 @@
 
 class MySet : MyCollectionBase
 {
-    public void Add(object? item)
+    public bool Add(object? item)
     {
         if (Contains(item))
         {
-            return;
+            return false;
         }
 
         if (Count == _items.Length)
@@ -16,6 +16,7 @@ class MySet : MyCollectionBase
 
         _items[Count] = item;
         _count++;
+        return true;
     }
 
     public void Remove(object? item)
@@ -36,7 +37,7 @@ class MySet : MyCollectionBase
     {
         for (int i = 0; i < Count; i++)
         {
-            if (object.Equals(_items[i], item))
+            if (Equals(_items[i], item))
             {
                 return true;
             }

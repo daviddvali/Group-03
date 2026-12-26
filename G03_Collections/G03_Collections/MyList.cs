@@ -6,13 +6,8 @@ namespace G03_Collections
     {
         public int Add(object? value)
         {
-            if (Count == _items.Length)
-            {
-                MyResize(ref _items, Count == 0 ? 1 : Count * 2);
-            }
-
+            EnsureCapacity();
             _items[Count] = value;
-
             _count++;
 
             return Count - 1;
@@ -21,11 +16,7 @@ namespace G03_Collections
         public void Insert(int index, object? value)
         {
             ValidateIndex(index, true);
-
-            if (Count == _items.Length)
-            {
-                MyResize(ref _items, Count == 0 ? 1 : Count * 2);
-            }
+            EnsureCapacity();
 
             for (int i = Count; i > index; i--)
             {
@@ -66,15 +57,7 @@ namespace G03_Collections
 
         public int IndexOf(object? value)
         {
-            for (int i = 0; i < Count; i++)
-            {
-                if (object.Equals(_items[i], value))
-                {
-                    return i;
-                }
-            }
-
-            return -1;
+            return IndexOf(value, 0);
         }
 
         public int IndexOf(object? value, int startIndex)
@@ -83,7 +66,7 @@ namespace G03_Collections
 
             for (int i = startIndex; i < Count; i++)
             {
-                if (object.Equals(_items[i], value))
+                if (Equals(_items[i], value))
                 {
                     return i;
                 }
@@ -94,10 +77,7 @@ namespace G03_Collections
 
         public void Clear()
         {
-            for (int i = 0; i < Count; i++)
-            {
-                _items[i] = null;
-            }
+            MyResize(ref _items, DefaultCapacity);
             _count = 0;
         }
 
@@ -118,6 +98,7 @@ namespace G03_Collections
         public bool IsFixedSize => false;
         public bool IsReadOnly => false;
 
+        //???
         private void ValidateIndex(int index, bool allowEnd)
         {
             int max = allowEnd ? Count : Count - 1;

@@ -6,10 +6,7 @@ class MyStack : MyCollectionBase
 {
     public void Push(object? item)
     {
-        if (Count == _items.Length)
-        {
-            MyResize(ref _items, Count == 0 ? 1 : Count * 2);
-        }
+        EnsureCapacity();
 
         _items[Count] = item;
         _count++;
