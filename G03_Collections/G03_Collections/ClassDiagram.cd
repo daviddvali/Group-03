@@ -3,7 +3,7 @@
   <Class Name="G03_Collections.MyCollectionBase">
     <Position X="4.5" Y="2" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAACAABAAAAAAEAQAAAAAAAAAAAAAAAAAIAA=</HashCode>
+      <HashCode>AAAAAAAAAACAABAAAAAAEAQABBAAAAAAAACAAAAAIAA=</HashCode>
       <FileName>MyCollectionBase.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
@@ -11,22 +11,15 @@
   <Class Name="G03_Collections.MyList">
     <Position X="0.75" Y="5.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AEIAAEAAAAAAAAAQCAAABAAgAAAAAAAACAAAAABQAAA=</HashCode>
+      <HashCode>AEIAQEAAAAAAAAAQCAAABAAgAAAAAAAACAAAAABQAAA=</HashCode>
       <FileName>MyList.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
-  <Class Name="G03_Collections.MyQueue">
-    <Position X="3.25" Y="5.25" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AABAAAAAAAAEAAAAAAAAAAAAAAAABAAAAAAAAAAAAAA=</HashCode>
-      <FileName>MyQueue.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="G03_Collections.MyStack">
     <Position X="5.75" Y="5.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAEAAAAAAAAAAAAAACAAAAAAAAAAAAACAA=</HashCode>
+      <HashCode>AAAAAAAAAAAEAAAAAAAAAAAAAACAAQAAAAAAAAAACAA=</HashCode>
       <FileName>MyStack.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -37,8 +30,15 @@
   <Class Name="G03_Collections.MySet">
     <Position X="8.25" Y="5.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAIAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAQAAA=</HashCode>
+      <HashCode>AEIAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAQAAA=</HashCode>
       <FileName>MySet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="G03_Collections.MyQueue">
+    <Position X="3.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAAAAAEAAAAAAAAAAAAAACABAAAAAAAAAAAAAA=</HashCode>
+      <FileName>MyQueue.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Font Name="Segoe UI" Size="10" />

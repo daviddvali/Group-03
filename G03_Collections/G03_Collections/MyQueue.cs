@@ -1,19 +1,44 @@
-﻿namespace G03_Collections;
+﻿using System.Collections;
+
+namespace G03_Collections;
 
 class MyQueue : MyCollectionBase
 {
-    public void Enqueue(object? item)
+
+    protected int _firstElementIndex = 0;
+
+    public void Enqueue(object item)
     {
-        throw new NotImplementedException();
+        if (Count == _items.Length)
+        {
+            ArrayResize(ref _items, 2 * _items.Length);
+        }
+
+        _items[_firstElementIndex + base.Count] = item;
+        Count++;
     }
 
-    public object? Dequeue()
+    public object Dequeue()
     {
-        throw new NotImplementedException();
+
+        object temp = _items[_firstElementIndex];
+        _items[_firstElementIndex] = null;
+        _firstElementIndex++;
+        Count--;
+        return temp;
     }
 
-    public object? Peek()
+    public object Peek()
     {
-        throw new NotImplementedException();
+        return _items[_firstElementIndex];
     }
+
+    public override IEnumerator GetEnumerator()
+    {
+        return new CollectionEnumerator(_items, Count, _firstElementIndex);
+    }
+
 }
+
+
+
