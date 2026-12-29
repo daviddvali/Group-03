@@ -1,92 +1,78 @@
-﻿using System.Runtime.CompilerServices;
+﻿namespace MyDataStructure.MyStack;
 
-namespace MyDataStructure.MyStack
+public class MyStack<T> : MyCollectionBase<T>
 {
-    public class MyStack<T>
+    public void Push(T item)
     {
-        private T[] _elements = new T[4];
-        private int _count = 0;
+        EnsureCapacity();
+        _items[_count++] = item;
+    }
 
-        public int Count => _count;
+    public T Pop()
+    {
+        if (_count == 0)
+            throw new InvalidOperationException("Stack is empty.");
 
-        public int Capacity => _elements.Length;
+        T item = _items[--_count];
+        _items[_count] = default!;
 
-        public void Push(T item)
+        return item;
+    }
+
+    public T Peek()
+    {
+        if (_count == 0)
+            throw new InvalidOperationException("Stack is empty.");
+
+        return _items[_count - 1];
+    }
+
+    public bool TryPeek(out T? result)
+    {
+        if (_count == 0)
         {
-            if (_count == _elements.Length)
-                Array.Resize(ref _elements, _elements.Length * 2);
-
-            _elements[_count++] = item;
-        }
-
-        public T Pop()
-        {
-            if (_count == 0)
-                throw new InvalidOperationException("Stack is empty.");
-
-            T item = _elements[--_count];
-
-            if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
-                _elements[_count] = default;
-
-            return item;
-        }
-
-        public T Peek()
-        {
-            if (_count == 0)
-                throw new InvalidOperationException("Stack is empty.");
-
-            return _elements[_count - 1];
-        }
-
-        public void Clear()
-        {
-            if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
-                Array.Clear(_elements, 0, _count);
-
-            _count = 0;
-        }
-
-        public bool TryPeek(out T result)
-        {
-            if (_count == 0)
-            {
-                result = default;
-                return false;
-            }
-
-            result = _elements[_count - 1];
-            return true;
-        }
-
-        public bool TryPop(out T result)
-        {
-            if (_count == 0)
-            {
-                result = default;
-                return false;
-            }
-
-            result = _elements[--_count];
-
-            if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
-                _elements[_count] = default;
-
-            return true;
-        }
-
-        public bool Contains(T item)
-        {
-            EqualityComparer<T> comparer = EqualityComparer<T>.Default;
-
-            for (int i = _count - 1; i >= 0; i--)
-            {
-                if (comparer.Equals(_elements[i], item))
-                    return true;
-            }
-
+            result = default;
             return false;
         }
+
+        result = _items[_count - 1];
+        return true;
+    }
+
+    public bool TryPop(out T? result)
+    {
+        if (_count == 0)
+        {
+            result = default;
+            return false;
+        }
+
+        result = Pop();
+        return true;
+    }
+
+    public override IEnumerator<T> GetEnumerator()
+    {
+        for (int i = _count - 1; i >= 0; i--)
+            yield return _items[i];
+    }
+
+    protected override void CopyCore(Array destinationArray, int destinationIndex, int copyCount)
+    {
+        Array.Copy(_items, _count - copyCount, destinationArray, destinationIndex, copyCount);
+        Array.Reverse(destinationArray, destinationIndex, copyCount);
+    }
+
+    public bool Contains(T item)
+    {
+        EqualityComparer<T> comparer = EqualityComparer<T>.Default;
+
+        for (int i = _count - 1; i >= 0; i--)
+        {
+            if (comparer.Equals(_items[i], item))
+                return true;
+        }
+
+        return false;
     }
 }
