@@ -47,7 +47,10 @@ namespace MyDataStructure.MyArrayList
 
         public void CopyTo(Array array, int index)
         {
-            Array.Copy(_items, 0, array, index, _count);
+            //Array.Copy(_items, 0, array, index, _count);
+
+            for (int i = 0; i < _count; i++)
+                array.SetValue(_items[i], index + i);
         }
 
         public IEnumerator GetEnumerator()
@@ -113,6 +116,19 @@ namespace MyDataStructure.MyArrayList
             for (int i = index; i < Count - 1; i++)
                 _items[i] = _items[i + 1];
             _items[Count - 1] = null;
+        }
+
+        private int MaxValue(int[] array)
+        {
+            int max = array[0];
+
+            for (int i = 1; i < array.Length; i++)
+            {
+                if (array[i] > max)
+                    max = array[i];
+            }
+
+            return max;
         }
     }
 }
