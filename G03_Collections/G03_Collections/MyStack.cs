@@ -30,17 +30,7 @@ class MyStack : MyCollectionBase
 
         return _items[Count - 1];
     }
-
-    public void Clear()
-    {
-        for (int i = 0; i < Count; i++)
-        {
-            _items[i] = null;
-        }
-
-        _count = 0;
-    }
-
+    
     public override IEnumerator GetEnumerator()
     {
         for (int i = _count - 1; i >= 0; i--)

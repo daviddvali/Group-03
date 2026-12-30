@@ -50,7 +50,7 @@ class MyQueue : MyCollectionBase
         return _items[_head];
     }
 
-    public void Clear()
+    public override void Clear()
     {
         for (int i = 0; i < Count; i++)
         {

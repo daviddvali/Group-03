@@ -45,14 +45,4 @@ class MySet : MyCollectionBase
 
         return false;
     }
-
-    public void Clear()
-    {
-        for (int i = 0; i < Count; i++)
-        {
-            _items[i] = null;
-        }
-
-        _count = 0;
-    }
 }

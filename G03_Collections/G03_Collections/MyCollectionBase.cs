@@ -47,6 +47,16 @@ abstract class MyCollectionBase : ICollection
     public bool IsSynchronized => false;
     public object SyncRoot => this;
 
+    public virtual void Clear()
+    {
+        for (int i = 0; i < _count; i++)
+        {
+            _items[i] = null;
+        }
+
+        _count = 0;
+    }
+
     protected void EnsureCapacity()
     {
         if (Count == _items.Length)

@@ -74,7 +74,7 @@ namespace G03_Collections
             return -1;
         }
 
-        public void Clear()
+        public override void Clear()
         {
             MyResize(ref _items, DefaultCapacity);
             _count = 0;
