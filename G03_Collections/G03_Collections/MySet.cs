@@ -11,7 +11,7 @@ class MySet : MyCollectionBase
 
         if (Count == _items.Length)
         {
-            MyResize(ref _items, Count == 0 ? 1 : Count * 2);
+            EnsureCapacity();
         }
 
         _items[Count] = item;

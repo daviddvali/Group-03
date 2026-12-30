@@ -11,7 +11,7 @@ class MyQueue : MyCollectionBase
     {
         if (Count == _items.Length)
         {
-            int newCapacity = Count == 0 ? 1 : Count * 2;
+            int newCapacity = Count == 0 ? DefaultCapacity : Count * 2;
             object?[] newArray = new object?[newCapacity];
 
             for (int i = 0; i < Count; i++)
