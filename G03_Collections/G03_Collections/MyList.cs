@@ -12,10 +12,10 @@ namespace G03_Collections
 
             return Count - 1;
         }
-        
+
         public void Insert(int index, object? value)
         {
-            ValidateIndex(index, true);
+            ValidateInsertIndex(index);
             EnsureCapacity();
 
             for (int i = Count; i > index; i--)
@@ -24,7 +24,6 @@ namespace G03_Collections
             }
 
             _items[index] = value;
-
             _count++;
         }
 
@@ -39,7 +38,7 @@ namespace G03_Collections
 
         public void RemoveAt(int index)
         {
-            ValidateIndex(index, false);
+            ValidateIndex(index);
 
             for (int i = index; i < Count - 1; i++)
             {
@@ -48,8 +47,8 @@ namespace G03_Collections
 
             _count--;
             _items[Count] = null;
-        }   
-       
+        }
+
         public bool Contains(object? value)
         {
             return IndexOf(value) != -1;
@@ -62,7 +61,7 @@ namespace G03_Collections
 
         public int IndexOf(object? value, int startIndex)
         {
-            ValidateIndex(startIndex, true);
+            ValidateInsertIndex(startIndex);
 
             for (int i = startIndex; i < Count; i++)
             {
@@ -85,12 +84,12 @@ namespace G03_Collections
         {
             get
             {
-                ValidateIndex(index, false);
+                ValidateIndex(index);
                 return _items[index];
             }
             set
             {
-                ValidateIndex(index, false);
+                ValidateIndex(index);
                 _items[index] = value;
             }
         }
@@ -98,13 +97,19 @@ namespace G03_Collections
         public bool IsFixedSize => false;
         public bool IsReadOnly => false;
 
-        //???
-        private void ValidateIndex(int index, bool allowEnd)
+        private void ValidateIndex(int index)
         {
-            int max = allowEnd ? Count : Count - 1;
-            if (index < 0 || index > max)
+            if (index < 0 || index >= Count)
             {
-                throw new ArgumentOutOfRangeException(nameof(index));
+                throw new ArgumentOutOfRangeException(nameof(index), "Index should be between 0 and Count - 1.");
+            }
+        }
+
+        private void ValidateInsertIndex(int index)
+        {
+            if (index < 0 || index > Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index), "Index should not be bigger than Count or less than 0.");
             }
         }
     }
